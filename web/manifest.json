@@ -1,6 +1,6 @@
 {
-    "name": "brandy_app",
-    "short_name": "brandy_app",
+    "name": "oddcreator_app",
+    "short_name": "oddcreator_app",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

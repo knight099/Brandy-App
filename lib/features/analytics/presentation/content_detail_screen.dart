@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../core/network/dio_client.dart';
 
 /// Fetches full content detail with AI analysis from backend.
@@ -19,23 +19,23 @@ class ContentDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Content Analysis', style: BrandyTypography.displayMedium),
+        title: Text('Content Analysis', style: OddCreatorTypography.displayMedium),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: BrandyColors.offWhite,
+              color: OddCreatorColors.offWhite,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: BrandyColors.cardBorder),
+              border: Border.all(color: OddCreatorColors.cardBorder),
             ),
-            child: const Icon(Icons.arrow_back_ios_new, size: 16, color: BrandyColors.textSecondary),
+            child: const Icon(Icons.arrow_back_ios_new, size: 16, color: OddCreatorColors.textSecondary),
           ),
         ),
       ),
       body: asyncDetail.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) => Center(child: Text('Error: $err', style: BrandyTypography.bodyMedium)),
+        error: (err, _) => Center(child: Text('Error: $err', style: OddCreatorTypography.bodyMedium)),
         data: (data) => _buildDetail(context, data),
       ),
     );
@@ -59,26 +59,26 @@ class ContentDetailScreen extends ConsumerWidget {
                 content['thumbnail_url'],
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Container(
-                  color: BrandyColors.offWhite,
-                  child: const Center(child: Icon(Icons.image_outlined, size: 40, color: BrandyColors.textMuted)),
+                  color: OddCreatorColors.offWhite,
+                  child: const Center(child: Icon(Icons.image_outlined, size: 40, color: OddCreatorColors.textMuted)),
                 ),
               ),
             ),
           ),
         const SizedBox(height: 16),
-        Text(content['title'] ?? 'Untitled', style: BrandyTypography.titleLarge),
+        Text(content['title'] ?? 'Untitled', style: OddCreatorTypography.titleLarge),
         const SizedBox(height: 6),
         Row(
           children: [
             _typeBadge(content['type'] ?? ''),
             const SizedBox(width: 12),
             if (content['published_at'] != null)
-              Text(_formatDate(content['published_at']), style: BrandyTypography.bodySmall),
+              Text(_formatDate(content['published_at']), style: OddCreatorTypography.bodySmall),
             if (content['duration_seconds'] != null) ...[
               const SizedBox(width: 12),
-              Icon(Icons.timer_outlined, size: 14, color: BrandyColors.textMuted),
+              Icon(Icons.timer_outlined, size: 14, color: OddCreatorColors.textMuted),
               const SizedBox(width: 4),
-              Text(_formatDuration(content['duration_seconds']), style: BrandyTypography.bodySmall),
+              Text(_formatDuration(content['duration_seconds']), style: OddCreatorTypography.bodySmall),
             ],
           ],
         ),
@@ -122,9 +122,9 @@ class ContentDetailScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Summary', style: BrandyTypography.titleMedium),
+                  Text('Summary', style: OddCreatorTypography.titleMedium),
                   const SizedBox(height: 10),
-                  Text(analysis['summary'] ?? 'No summary available.', style: BrandyTypography.bodyMedium),
+                  Text(analysis['summary'] ?? 'No summary available.', style: OddCreatorTypography.bodyMedium),
                 ],
               ),
             ),
@@ -176,18 +176,18 @@ class ContentDetailScreen extends ConsumerWidget {
                           width: 28,
                           height: 28,
                           decoration: BoxDecoration(
-                            color: BrandyColors.mintGreen.withValues(alpha: 0.2),
+                            color: OddCreatorColors.mintGreen.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
                             child: Text(
                               '${entry.key + 1}',
-                              style: BrandyTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: BrandyColors.mintGreenDark),
+                              style: OddCreatorTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, color: OddCreatorColors.mintGreenDark),
                             ),
                           ),
                         ),
                         const SizedBox(width: 12),
-                        Expanded(child: Text(entry.value.toString(), style: BrandyTypography.bodyMedium)),
+                        Expanded(child: Text(entry.value.toString(), style: OddCreatorTypography.bodyMedium)),
                       ],
                     ),
                   ),
@@ -198,16 +198,16 @@ class ContentDetailScreen extends ConsumerWidget {
         ] else ...[
           // No analysis yet
           Card(
-            color: BrandyColors.offWhite,
+            color: OddCreatorColors.offWhite,
             child: Padding(
               padding: const EdgeInsets.all(32.0),
               child: Column(
                 children: [
-                  Icon(Icons.analytics_outlined, size: 40, color: BrandyColors.textMuted.withValues(alpha: 0.5)),
+                  Icon(Icons.analytics_outlined, size: 40, color: OddCreatorColors.textMuted.withValues(alpha: 0.5)),
                   const SizedBox(height: 16),
-                  Text('AI analysis not available yet', style: BrandyTypography.titleMedium),
+                  Text('AI analysis not available yet', style: OddCreatorTypography.titleMedium),
                   const SizedBox(height: 8),
-                  Text('Sync your content to trigger AI analysis.', style: BrandyTypography.bodySmall, textAlign: TextAlign.center),
+                  Text('Sync your content to trigger AI analysis.', style: OddCreatorTypography.bodySmall, textAlign: TextAlign.center),
                 ],
               ),
             ),
@@ -222,7 +222,7 @@ class ContentDetailScreen extends ConsumerWidget {
           Card(
             child: Padding(
               padding: const EdgeInsets.all(18.0),
-              child: Text(content['caption'], style: BrandyTypography.bodyMedium),
+              child: Text(content['caption'], style: OddCreatorTypography.bodyMedium),
             ),
           ),
         ],
@@ -236,7 +236,7 @@ class ContentDetailScreen extends ConsumerWidget {
       ('Content', scores['content'] ?? 0, const Color(0xFF3B82F6)),
       ('Visual', scores['visual'] ?? 0, const Color(0xFF8B5CF6)),
       ('Pacing', scores['pacing'] ?? 0, const Color(0xFFF59E0B)),
-      ('CTA', scores['cta'] ?? 0, BrandyColors.mintGreenDark),
+      ('CTA', scores['cta'] ?? 0, OddCreatorColors.mintGreenDark),
     ];
 
     return Row(
@@ -254,20 +254,20 @@ class ContentDetailScreen extends ConsumerWidget {
                     CircularProgressIndicator(
                       value: s / 10,
                       strokeWidth: 4,
-                      backgroundColor: BrandyColors.offWhite,
+                      backgroundColor: OddCreatorColors.offWhite,
                       color: color,
                     ),
                     Center(
                       child: Text(
                         s.toStringAsFixed(1),
-                        style: BrandyTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, fontSize: 11),
+                        style: OddCreatorTypography.bodySmall.copyWith(fontWeight: FontWeight.w700, fontSize: 11),
                       ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 6),
-              Text(label, style: BrandyTypography.bodySmall.copyWith(fontSize: 10)),
+              Text(label, style: OddCreatorTypography.bodySmall.copyWith(fontSize: 10)),
             ],
           ),
         );
@@ -282,11 +282,11 @@ class ContentDetailScreen extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
           child: Column(
             children: [
-              Icon(icon, size: 18, color: BrandyColors.textMuted),
+              Icon(icon, size: 18, color: OddCreatorColors.textMuted),
               const SizedBox(height: 6),
-              Text(value, style: BrandyTypography.titleMedium.copyWith(fontWeight: FontWeight.w700)),
+              Text(value, style: OddCreatorTypography.titleMedium.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 2),
-              Text(label, style: BrandyTypography.bodySmall.copyWith(fontSize: 10)),
+              Text(label, style: OddCreatorTypography.bodySmall.copyWith(fontSize: 10)),
             ],
           ),
         ),
@@ -300,13 +300,13 @@ class ContentDetailScreen extends ConsumerWidget {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: BrandyColors.mintGreen.withValues(alpha: 0.2),
+            color: OddCreatorColors.mintGreen.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, color: BrandyColors.mintGreenDark, size: 18),
+          child: Icon(icon, color: OddCreatorColors.mintGreenDark, size: 18),
         ),
         const SizedBox(width: 12),
-        Text(title, style: BrandyTypography.titleLarge),
+        Text(title, style: OddCreatorTypography.titleLarge),
       ],
     );
   }
@@ -314,8 +314,8 @@ class ContentDetailScreen extends ConsumerWidget {
   Widget _infoRow(String label, String value) {
     return Row(
       children: [
-        Text('$label: ', style: BrandyTypography.bodySmall),
-        Flexible(child: Text(value, style: BrandyTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600))),
+        Text('$label: ', style: OddCreatorTypography.bodySmall),
+        Flexible(child: Text(value, style: OddCreatorTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600))),
       ],
     );
   }
@@ -324,11 +324,11 @@ class ContentDetailScreen extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: BrandyColors.offWhite,
+        color: OddCreatorColors.offWhite,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: BrandyColors.cardBorder),
+        border: Border.all(color: OddCreatorColors.cardBorder),
       ),
-      child: Text(text, style: BrandyTypography.bodySmall.copyWith(fontWeight: FontWeight.w500)),
+      child: Text(text, style: OddCreatorTypography.bodySmall.copyWith(fontWeight: FontWeight.w500)),
     );
   }
 
@@ -341,12 +341,12 @@ class ContentDetailScreen extends ConsumerWidget {
       case 'carousel': bgColor = const Color(0xFFFD1D1D); label = 'Carousel'; break;
       case 'youtube_video': bgColor = const Color(0xFFFF0000); label = 'Video'; break;
       case 'youtube_short': bgColor = const Color(0xFFFF0000); label = 'Short'; break;
-      default: bgColor = BrandyColors.brownTan; label = type;
+      default: bgColor = OddCreatorColors.brownTan; label = type;
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(color: bgColor.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(6)),
-      child: Text(label, style: BrandyTypography.bodySmall.copyWith(color: bgColor, fontWeight: FontWeight.w600, fontSize: 10)),
+      child: Text(label, style: OddCreatorTypography.bodySmall.copyWith(color: bgColor, fontWeight: FontWeight.w600, fontSize: 10)),
     );
   }
 

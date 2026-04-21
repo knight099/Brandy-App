@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/brandy_theme.dart';
+import '../../../../core/theme/oddcreator_theme.dart';
 
 class PlatformSwitcher extends StatelessWidget {
   final String? selectedPlatform;
@@ -32,21 +32,21 @@ class PlatformSwitcher extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: isActive ? BrandyColors.navBar : BrandyColors.offWhite,
+          color: isActive ? OddCreatorColors.navBar : OddCreatorColors.offWhite,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isActive ? BrandyColors.navBar : BrandyColors.cardBorder,
+            color: isActive ? OddCreatorColors.navBar : OddCreatorColors.cardBorder,
           ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16, color: isActive ? Colors.white : BrandyColors.textSecondary),
+            Icon(icon, size: 16, color: isActive ? Colors.white : OddCreatorColors.textSecondary),
             const SizedBox(width: 6),
             Text(
               label,
-              style: BrandyTypography.bodySmall.copyWith(
-                color: isActive ? Colors.white : BrandyColors.textSecondary,
+              style: OddCreatorTypography.bodySmall.copyWith(
+                color: isActive ? Colors.white : OddCreatorColors.textSecondary,
                 fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
               ),
             ),

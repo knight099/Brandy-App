@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="#2D2D2D"/>
+  
+  <!-- Outer O ring -->
+  <circle cx="256" cy="256" r="148" fill="none" stroke="#FAF7F2" stroke-width="38" stroke-linecap="round"/>
+  
+  <!-- Creative spark / pen nib accent at top-right -->
+  <path d="M 348 148 Q 388 108 378 68 Q 368 108 328 138" fill="none" stroke="#6BBF8A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="378" cy="70" r="11" fill="#B8E6C8"/>
+  
+  <!-- Inner dot - the creator's mark -->
+  <circle cx="256" cy="256" r="30" fill="#6BBF8A"/>
+</svg>

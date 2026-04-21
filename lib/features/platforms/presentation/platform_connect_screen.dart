@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../core/network/dio_client.dart';
 import 'instagram_webview.dart';
 
@@ -97,7 +97,7 @@ class _PlatformConnectScreenState extends ConsumerState<PlatformConnectScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Platforms', style: BrandyTypography.displayMedium),
+        title: Text('Platforms', style: OddCreatorTypography.displayMedium),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
@@ -106,7 +106,7 @@ class _PlatformConnectScreenState extends ConsumerState<PlatformConnectScreen> {
           children: [
             Text(
               'Connect your social accounts to unlock insights.',
-              style: BrandyTypography.bodyMedium,
+              style: OddCreatorTypography.bodyMedium,
             ),
             const SizedBox(height: 28),
 
@@ -169,9 +169,9 @@ class _PlatformConnectScreenState extends ConsumerState<PlatformConnectScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name, style: BrandyTypography.titleMedium),
+                  Text(name, style: OddCreatorTypography.titleMedium),
                   const SizedBox(height: 4),
-                  Text(description, style: BrandyTypography.bodySmall),
+                  Text(description, style: OddCreatorTypography.bodySmall),
                 ],
               ),
             ),
@@ -182,15 +182,15 @@ class _PlatformConnectScreenState extends ConsumerState<PlatformConnectScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 decoration: BoxDecoration(
-                  color: BrandyColors.mintGreen.withOpacity(0.2),
+                  color: OddCreatorColors.mintGreen.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.check_circle, color: BrandyColors.mintGreenDark, size: 16),
+                    const Icon(Icons.check_circle, color: OddCreatorColors.mintGreenDark, size: 16),
                     const SizedBox(width: 6),
-                    Text('Linked', style: BrandyTypography.bodySmall.copyWith(color: BrandyColors.mintGreenDark, fontWeight: FontWeight.w600)),
+                    Text('Linked', style: OddCreatorTypography.bodySmall.copyWith(color: OddCreatorColors.mintGreenDark, fontWeight: FontWeight.w600)),
                   ],
                 ),
               )
@@ -205,9 +205,9 @@ class _PlatformConnectScreenState extends ConsumerState<PlatformConnectScreen> {
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  side: const BorderSide(color: BrandyColors.cardBorder),
+                  side: const BorderSide(color: OddCreatorColors.cardBorder),
                 ),
-                child: Text('Connect', style: BrandyTypography.bodySmall.copyWith(fontWeight: FontWeight.w600, color: BrandyColors.textPrimary)),
+                child: Text('Connect', style: OddCreatorTypography.bodySmall.copyWith(fontWeight: FontWeight.w600, color: OddCreatorColors.textPrimary)),
               ),
           ],
         ),

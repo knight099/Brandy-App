@@ -1,4 +1,4 @@
-# Brandy Design System — Style Guide
+# OddCreator Design System — Style Guide
 
 > A warm, editorial aesthetic that feels premium without being cold.
 > Think luxury stationery meets modern SaaS.
@@ -176,16 +176,16 @@ Scaffold (cream background)
 
 | File | Purpose |
 |---|---|
-| `lib/core/theme/brandy_theme.dart` | `BrandyColors`, `BrandyTypography`, `BrandyTheme.light` |
-| `lib/main.dart` | Applies `BrandyTheme.light` to `MaterialApp` |
+| `lib/core/theme/oddcreator_theme.dart` | `OddCreatorColors`, `OddCreatorTypography`, `OddCreatorTheme.light` |
+| `lib/main.dart` | Applies `OddCreatorTheme.light` to `MaterialApp` |
 | `lib/presentation/app_shell.dart` | Bottom nav shell with `IndexedStack` |
 
 ---
 
 ## Rules for Contributors
 
-1. **Never use hardcoded colors.** Always reference `BrandyColors.*`.
-2. **Never use default `TextStyle`.** Always reference `BrandyTypography.*`.
+1. **Never use hardcoded colors.** Always reference `OddCreatorColors.*`.
+2. **Never use default `TextStyle`.** Always reference `OddCreatorTypography.*`.
 3. **Cards are flat.** Zero elevation, single-pixel border in `cardBorder`.
 4. **Icons in context.** Wrap icons in a colored badge container, never use bare icons in cards.
 5. **Consistent radius.** Cards = 16px, Inputs = 14px, Chips/Badges = 10–12px.

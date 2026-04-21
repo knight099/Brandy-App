@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'core/routing/app_router.dart';
-import 'core/theme/brandy_theme.dart';
+import 'core/theme/oddcreator_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,22 +20,22 @@ void main() {
 
   runApp(
     const ProviderScope(
-      child: BrandyApp(),
+      child: OddCreatorApp(),
     ),
   );
 }
 
-class BrandyApp extends ConsumerWidget {
-  const BrandyApp({super.key});
+class OddCreatorApp extends ConsumerWidget {
+  const OddCreatorApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
-      title: 'BrandPulse AI',
+      title: 'OddCreator AI',
       debugShowCheckedModeBanner: false,
-      theme: BrandyTheme.light,
+      theme: OddCreatorTheme.light,
       routerConfig: router,
     );
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../core/network/dio_client.dart';
 import 'content_detail_screen.dart';
 
@@ -23,17 +23,17 @@ class ContentListScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Content', style: BrandyTypography.displayMedium),
+        title: Text('Content', style: OddCreatorTypography.displayMedium),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: BrandyColors.offWhite,
+              color: OddCreatorColors.offWhite,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: BrandyColors.cardBorder),
+              border: Border.all(color: OddCreatorColors.cardBorder),
             ),
-            child: const Icon(Icons.arrow_back_ios_new, size: 16, color: BrandyColors.textSecondary),
+            child: const Icon(Icons.arrow_back_ios_new, size: 16, color: OddCreatorColors.textSecondary),
           ),
         ),
       ),
@@ -43,11 +43,11 @@ class ContentListScreen extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.cloud_off_outlined, size: 40, color: BrandyColors.textMuted),
+              const Icon(Icons.cloud_off_outlined, size: 40, color: OddCreatorColors.textMuted),
               const SizedBox(height: 16),
-              Text('Failed to load content', style: BrandyTypography.titleMedium),
+              Text('Failed to load content', style: OddCreatorTypography.titleMedium),
               const SizedBox(height: 8),
-              Text('$err', style: BrandyTypography.bodySmall, textAlign: TextAlign.center),
+              Text('$err', style: OddCreatorTypography.bodySmall, textAlign: TextAlign.center),
             ],
           ),
         ),
@@ -58,11 +58,11 @@ class ContentListScreen extends ConsumerWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.video_library_outlined, size: 56, color: BrandyColors.textMuted.withValues(alpha: 0.4)),
+                  Icon(Icons.video_library_outlined, size: 56, color: OddCreatorColors.textMuted.withValues(alpha: 0.4)),
                   const SizedBox(height: 20),
-                  Text('No content synced yet', style: BrandyTypography.titleLarge),
+                  Text('No content synced yet', style: OddCreatorTypography.titleLarge),
                   const SizedBox(height: 8),
-                  Text('Connect a platform and sync to see your content here.', style: BrandyTypography.bodyMedium, textAlign: TextAlign.center),
+                  Text('Connect a platform and sync to see your content here.', style: OddCreatorTypography.bodyMedium, textAlign: TextAlign.center),
                 ],
               ),
             );
@@ -120,7 +120,7 @@ class _ContentCard extends StatelessWidget {
                 child: Container(
                   width: 72,
                   height: 72,
-                  color: BrandyColors.offWhite,
+                  color: OddCreatorColors.offWhite,
                   child: thumbnailUrl != null
                       ? Image.network(thumbnailUrl, fit: BoxFit.cover, errorBuilder: (_, __, ___) => _placeholderIcon(type))
                       : _placeholderIcon(type),
@@ -139,13 +139,13 @@ class _ContentCard extends StatelessWidget {
                         _typeBadge(type),
                         const Spacer(),
                         if (publishedAt != null)
-                          Text(_formatDate(publishedAt), style: BrandyTypography.bodySmall),
+                          Text(_formatDate(publishedAt), style: OddCreatorTypography.bodySmall),
                       ],
                     ),
                     const SizedBox(height: 6),
                     Text(
                       title,
-                      style: BrandyTypography.titleSmall.copyWith(color: BrandyColors.textPrimary),
+                      style: OddCreatorTypography.titleSmall.copyWith(color: OddCreatorColors.textPrimary),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -153,7 +153,7 @@ class _ContentCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         caption,
-                        style: BrandyTypography.bodySmall,
+                        style: OddCreatorTypography.bodySmall,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -182,7 +182,7 @@ class _ContentCard extends StatelessWidget {
 
   Widget _placeholderIcon(String type) {
     final icon = type.contains('youtube') ? Icons.play_circle_outline : Icons.image_outlined;
-    return Center(child: Icon(icon, color: BrandyColors.textMuted, size: 28));
+    return Center(child: Icon(icon, color: OddCreatorColors.textMuted, size: 28));
   }
 
   Widget _typeBadge(String type) {
@@ -210,7 +210,7 @@ class _ContentCard extends StatelessWidget {
         label = 'Short';
         break;
       default:
-        bgColor = BrandyColors.brownTan;
+        bgColor = OddCreatorColors.brownTan;
         label = type;
     }
 
@@ -222,7 +222,7 @@ class _ContentCard extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: BrandyTypography.bodySmall.copyWith(
+        style: OddCreatorTypography.bodySmall.copyWith(
           color: bgColor,
           fontWeight: FontWeight.w600,
           fontSize: 10,
@@ -234,9 +234,9 @@ class _ContentCard extends StatelessWidget {
   Widget _metricChip(IconData icon, String value) {
     return Row(
       children: [
-        Icon(icon, size: 13, color: BrandyColors.textMuted),
+        Icon(icon, size: 13, color: OddCreatorColors.textMuted),
         const SizedBox(width: 3),
-        Text(value, style: BrandyTypography.bodySmall.copyWith(fontWeight: FontWeight.w500)),
+        Text(value, style: OddCreatorTypography.bodySmall.copyWith(fontWeight: FontWeight.w500)),
       ],
     );
   }

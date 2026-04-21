@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 
 class AuthResult {
   final bool success;
@@ -33,10 +33,10 @@ class _InstagramAuthWebViewState extends State<InstagramAuthWebView> {
       ..setNavigationDelegate(
         NavigationDelegate(
           onNavigationRequest: (NavigationRequest request) {
-            if (request.url.startsWith('brandyapp://connect/success') || 
+            if (request.url.startsWith('oddcreatorapp://connect/success') || 
                 request.url.contains('/callback/')) {
                   
-              final uri = Uri.parse(request.url.replaceFirst('brandyapp://connect/success?', 'http://dummy.com/?'));
+              final uri = Uri.parse(request.url.replaceFirst('oddcreatorapp://connect/success?', 'http://dummy.com/?'));
               final url = Uri.parse(request.url);
               
               String? code = uri.queryParameters['code'] ?? url.queryParameters['code'];
@@ -46,7 +46,7 @@ class _InstagramAuthWebViewState extends State<InstagramAuthWebView> {
                  Navigator.pop(context, AuthResult(success: true, code: code));
               } else if (error != null) {
                  Navigator.pop(context, AuthResult(success: false, error: error));
-              } else if (request.url.startsWith('brandyapp://connect/success')) {
+              } else if (request.url.startsWith('oddcreatorapp://connect/success')) {
                  Navigator.pop(context, AuthResult(success: true));
               }
               return NavigationDecision.prevent;
@@ -64,16 +64,16 @@ class _InstagramAuthWebViewState extends State<InstagramAuthWebView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Instagram Login', style: BrandyTypography.displayMedium),
+        title: Text('Instagram Login', style: OddCreatorTypography.displayMedium),
         leading: IconButton(
           icon: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: BrandyColors.offWhite,
+              color: OddCreatorColors.offWhite,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: BrandyColors.cardBorder),
+              border: Border.all(color: OddCreatorColors.cardBorder),
             ),
-            child: const Icon(Icons.close, size: 18, color: BrandyColors.textSecondary),
+            child: const Icon(Icons.close, size: 18, color: OddCreatorColors.textSecondary),
           ),
           onPressed: () => Navigator.pop(context, AuthResult(success: false, error: 'Cancelled')),
         ),

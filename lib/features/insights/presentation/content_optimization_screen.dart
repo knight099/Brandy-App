@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../core/network/dio_client.dart';
 
 // Independent FutureProvider querying our AI endpoint
@@ -24,17 +24,17 @@ class ContentOptimizationScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('AI Insights', style: BrandyTypography.displayMedium),
+        title: Text('AI Insights', style: OddCreatorTypography.displayMedium),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: BrandyColors.offWhite,
+              color: OddCreatorColors.offWhite,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: BrandyColors.cardBorder),
+              border: Border.all(color: OddCreatorColors.cardBorder),
             ),
-            child: const Icon(Icons.arrow_back_ios_new, size: 16, color: BrandyColors.textSecondary),
+            child: const Icon(Icons.arrow_back_ios_new, size: 16, color: OddCreatorColors.textSecondary),
           ),
         ),
       ),
@@ -46,15 +46,15 @@ class ContentOptimizationScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: BrandyColors.mintGreen.withOpacity(0.15),
+                  color: OddCreatorColors.mintGreen.withOpacity(0.15),
                   shape: BoxShape.circle,
                 ),
                 child: const CircularProgressIndicator(strokeWidth: 3),
               ),
               const SizedBox(height: 24),
-              Text('Analyzing metrics…', style: BrandyTypography.titleMedium),
+              Text('Analyzing metrics…', style: OddCreatorTypography.titleMedium),
               const SizedBox(height: 8),
-              Text('Generating optimization insights.', style: BrandyTypography.bodyMedium),
+              Text('Generating optimization insights.', style: OddCreatorTypography.bodyMedium),
             ],
           ),
         ),
@@ -65,15 +65,15 @@ class ContentOptimizationScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: BrandyColors.error.withOpacity(0.1),
+                  color: OddCreatorColors.error.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.error_outline, size: 40, color: BrandyColors.error),
+                child: const Icon(Icons.error_outline, size: 40, color: OddCreatorColors.error),
               ),
               const SizedBox(height: 20),
-              Text('Something went wrong', style: BrandyTypography.titleLarge),
+              Text('Something went wrong', style: OddCreatorTypography.titleLarge),
               const SizedBox(height: 8),
-              Text('$err', style: BrandyTypography.bodyMedium, textAlign: TextAlign.center),
+              Text('$err', style: OddCreatorTypography.bodyMedium, textAlign: TextAlign.center),
             ],
           ),
         ),
@@ -82,10 +82,10 @@ class ContentOptimizationScreen extends ConsumerWidget {
           children: [
             // ── Header card ──
             Card(
-              color: BrandyColors.mintGreen.withOpacity(0.12),
+              color: OddCreatorColors.mintGreen.withOpacity(0.12),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
-                side: BorderSide(color: BrandyColors.mintGreenDark.withOpacity(0.2)),
+                side: BorderSide(color: OddCreatorColors.mintGreenDark.withOpacity(0.2)),
               ),
               child: Padding(
                 padding: const EdgeInsets.all(20.0),
@@ -94,16 +94,16 @@ class ContentOptimizationScreen extends ConsumerWidget {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: BrandyColors.mintGreenDark.withOpacity(0.15),
+                        color: OddCreatorColors.mintGreenDark.withOpacity(0.15),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Icon(Icons.auto_awesome_rounded, color: BrandyColors.mintGreenDark, size: 22),
+                      child: const Icon(Icons.auto_awesome_rounded, color: OddCreatorColors.mintGreenDark, size: 22),
                     ),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Text(
                         'Based on your audience interactions, here are ways to improve your next post.',
-                        style: BrandyTypography.bodyMedium.copyWith(color: BrandyColors.textPrimary),
+                        style: OddCreatorTypography.bodyMedium.copyWith(color: OddCreatorColors.textPrimary),
                       ),
                     ),
                   ],
@@ -128,19 +128,19 @@ class ContentOptimizationScreen extends ConsumerWidget {
                           width: 32,
                           height: 32,
                           decoration: BoxDecoration(
-                            color: BrandyColors.brownTanLight.withOpacity(0.5),
+                            color: OddCreatorColors.brownTanLight.withOpacity(0.5),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Center(
                             child: Text(
                               '${index + 1}',
-                              style: BrandyTypography.titleSmall.copyWith(color: BrandyColors.brownTan),
+                              style: OddCreatorTypography.titleSmall.copyWith(color: OddCreatorColors.brownTan),
                             ),
                           ),
                         ),
                         const SizedBox(width: 14),
                         Expanded(
-                          child: Text(insight, style: BrandyTypography.bodyLarge),
+                          child: Text(insight, style: OddCreatorTypography.bodyLarge),
                         ),
                       ],
                     ),

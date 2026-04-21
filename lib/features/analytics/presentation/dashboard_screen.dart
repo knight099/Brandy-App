@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../providers/analytics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../settings/presentation/settings_screen.dart';
@@ -14,17 +14,17 @@ class DashboardScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('BrandPulse', style: BrandyTypography.displayMedium),
+        title: Text('OddCreator', style: OddCreatorTypography.displayMedium),
         actions: [
           IconButton(
             icon: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: BrandyColors.offWhite,
+                color: OddCreatorColors.offWhite,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: BrandyColors.cardBorder),
+                border: Border.all(color: OddCreatorColors.cardBorder),
               ),
-              child: const Icon(Icons.logout_rounded, size: 20, color: BrandyColors.textSecondary),
+              child: const Icon(Icons.logout_rounded, size: 20, color: OddCreatorColors.textSecondary),
             ),
             onPressed: () => ref.read(authProvider.notifier).logout(),
           ),
@@ -36,11 +36,11 @@ class DashboardScreen extends ConsumerWidget {
             icon: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: BrandyColors.offWhite,
+                color: OddCreatorColors.offWhite,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: BrandyColors.cardBorder),
+                border: Border.all(color: OddCreatorColors.cardBorder),
               ),
-              child: const Icon(Icons.settings_outlined, size: 18, color: BrandyColors.textSecondary),
+              child: const Icon(Icons.settings_outlined, size: 18, color: OddCreatorColors.textSecondary),
             ),
           ),
           const SizedBox(width: 8),
@@ -62,15 +62,15 @@ class DashboardScreen extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: BrandyColors.error.withOpacity(0.1),
+              color: OddCreatorColors.error.withOpacity(0.1),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.cloud_off_outlined, size: 40, color: BrandyColors.error),
+            child: const Icon(Icons.cloud_off_outlined, size: 40, color: OddCreatorColors.error),
           ),
           const SizedBox(height: 20),
-          Text('Connection Error', style: BrandyTypography.titleLarge),
+          Text('Connection Error', style: OddCreatorTypography.titleLarge),
           const SizedBox(height: 8),
-          Text(error, style: BrandyTypography.bodyMedium, textAlign: TextAlign.center),
+          Text(error, style: OddCreatorTypography.bodyMedium, textAlign: TextAlign.center),
         ],
       ),
     );
@@ -83,12 +83,12 @@ class DashboardScreen extends ConsumerWidget {
         // ── Greeting ──
         Text(
           'Good ${_getGreeting()},',
-          style: BrandyTypography.bodyMedium,
+          style: OddCreatorTypography.bodyMedium,
         ),
         const SizedBox(height: 4),
         Text(
           "Here's your brand health overview.",
-          style: BrandyTypography.titleLarge,
+          style: OddCreatorTypography.titleLarge,
         ),
         const SizedBox(height: 28),
 
@@ -103,13 +103,13 @@ class DashboardScreen extends ConsumerWidget {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: BrandyColors.mintGreen.withOpacity(0.2),
+                        color: OddCreatorColors.mintGreen.withOpacity(0.2),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Icon(Icons.favorite_rounded, color: BrandyColors.mintGreenDark, size: 20),
+                      child: const Icon(Icons.favorite_rounded, color: OddCreatorColors.mintGreenDark, size: 20),
                     ),
                     const SizedBox(width: 14),
-                    Text('Brand Health', style: BrandyTypography.titleMedium),
+                    Text('Brand Health', style: OddCreatorTypography.titleMedium),
                   ],
                 ),
                 const SizedBox(height: 28),
@@ -121,8 +121,8 @@ class DashboardScreen extends ConsumerWidget {
                       height: 140,
                       child: CircularProgressIndicator(
                         value: (overview['health_score'] as num) / 100,
-                        backgroundColor: BrandyColors.offWhite,
-                        color: BrandyColors.mintGreenDark,
+                        backgroundColor: OddCreatorColors.offWhite,
+                        color: OddCreatorColors.mintGreenDark,
                         strokeWidth: 10,
                         strokeCap: StrokeCap.round,
                       ),
@@ -131,9 +131,9 @@ class DashboardScreen extends ConsumerWidget {
                       children: [
                         Text(
                           '${overview['health_score']}',
-                          style: BrandyTypography.stat.copyWith(fontSize: 36),
+                          style: OddCreatorTypography.stat.copyWith(fontSize: 36),
                         ),
-                        Text('/ 100', style: BrandyTypography.bodySmall),
+                        Text('/ 100', style: OddCreatorTypography.bodySmall),
                       ],
                     ),
                   ],
@@ -174,15 +174,15 @@ class DashboardScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: BrandyColors.brownTanLight.withOpacity(0.5),
+                color: OddCreatorColors.brownTanLight.withOpacity(0.5),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(icon, color: BrandyColors.brownTan, size: 20),
+              child: Icon(icon, color: OddCreatorColors.brownTan, size: 20),
             ),
             const SizedBox(height: 16),
-            Text(value, style: BrandyTypography.stat),
+            Text(value, style: OddCreatorTypography.stat),
             const SizedBox(height: 4),
-            Text(title, style: BrandyTypography.bodySmall),
+            Text(title, style: OddCreatorTypography.bodySmall),
           ],
         ),
       ),

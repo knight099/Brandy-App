@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../core/theme/brandy_theme.dart';
+import '../core/theme/oddcreator_theme.dart';
 import '../features/analytics/presentation/dashboard_screen.dart';
 import '../features/analytics/presentation/analytics_screen.dart';
 import '../features/recommendations/presentation/recommendation_feed_screen.dart';
@@ -34,7 +34,7 @@ class _AppShellState extends ConsumerState<AppShell> {
       ),
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
-          color: BrandyColors.navBar,
+          color: OddCreatorColors.navBar,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(24),
             topRight: Radius.circular(24),
@@ -46,9 +46,9 @@ class _AppShellState extends ConsumerState<AppShell> {
             topRight: Radius.circular(24),
           ),
           child: NavigationBar(
-            backgroundColor: BrandyColors.navBar,
+            backgroundColor: OddCreatorColors.navBar,
             surfaceTintColor: Colors.transparent,
-            indicatorColor: BrandyColors.mintGreen.withValues(alpha: 0.2),
+            indicatorColor: OddCreatorColors.mintGreen.withValues(alpha: 0.2),
             selectedIndex: _currentIndex,
             height: 72,
             labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
@@ -57,28 +57,28 @@ class _AppShellState extends ConsumerState<AppShell> {
             },
             destinations: const [
               NavigationDestination(
-                icon: Icon(Icons.dashboard_outlined, color: BrandyColors.navInactive),
-                selectedIcon: Icon(Icons.dashboard_rounded, color: BrandyColors.mintGreen),
+                icon: Icon(Icons.dashboard_outlined, color: OddCreatorColors.navInactive),
+                selectedIcon: Icon(Icons.dashboard_rounded, color: OddCreatorColors.mintGreen),
                 label: 'Home',
               ),
               NavigationDestination(
-                icon: Icon(Icons.insights_outlined, color: BrandyColors.navInactive),
-                selectedIcon: Icon(Icons.insights_rounded, color: BrandyColors.mintGreen),
+                icon: Icon(Icons.insights_outlined, color: OddCreatorColors.navInactive),
+                selectedIcon: Icon(Icons.insights_rounded, color: OddCreatorColors.mintGreen),
                 label: 'Analytics',
               ),
               NavigationDestination(
-                icon: Icon(Icons.auto_awesome_outlined, color: BrandyColors.navInactive),
-                selectedIcon: Icon(Icons.auto_awesome, color: BrandyColors.mintGreen),
+                icon: Icon(Icons.auto_awesome_outlined, color: OddCreatorColors.navInactive),
+                selectedIcon: Icon(Icons.auto_awesome, color: OddCreatorColors.mintGreen),
                 label: 'AI',
               ),
               NavigationDestination(
-                icon: Icon(Icons.person_outline, color: BrandyColors.navInactive),
-                selectedIcon: Icon(Icons.person_rounded, color: BrandyColors.mintGreen),
+                icon: Icon(Icons.person_outline, color: OddCreatorColors.navInactive),
+                selectedIcon: Icon(Icons.person_rounded, color: OddCreatorColors.mintGreen),
                 label: 'Brand',
               ),
               NavigationDestination(
-                icon: Icon(Icons.link_outlined, color: BrandyColors.navInactive),
-                selectedIcon: Icon(Icons.link_rounded, color: BrandyColors.mintGreen),
+                icon: Icon(Icons.link_outlined, color: OddCreatorColors.navInactive),
+                selectedIcon: Icon(Icons.link_rounded, color: OddCreatorColors.mintGreen),
                 label: 'Platforms',
               ),
             ],

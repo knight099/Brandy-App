@@ -1,4 +1,4 @@
-package com.example.brandy_app
+package com.example.oddcreator_app
 
 import io.flutter.embedding.android.FlutterActivity
 

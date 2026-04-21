@@ -6,7 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../core/network/dio_client.dart';
 
 final mediaKitProvider = FutureProvider<Map<String, dynamic>>((ref) async {
@@ -23,22 +23,22 @@ class MediaKitScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Media Kit', style: BrandyTypography.displayMedium),
+        title: Text('Media Kit', style: OddCreatorTypography.displayMedium),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: BrandyColors.offWhite,
+              color: OddCreatorColors.offWhite,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: BrandyColors.cardBorder),
+              border: Border.all(color: OddCreatorColors.cardBorder),
             ),
-            child: const Icon(Icons.arrow_back_ios_new, size: 16, color: BrandyColors.textSecondary),
+            child: const Icon(Icons.arrow_back_ios_new, size: 16, color: OddCreatorColors.textSecondary),
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.picture_as_pdf_outlined, color: BrandyColors.mintGreenDark),
+            icon: const Icon(Icons.picture_as_pdf_outlined, color: OddCreatorColors.mintGreenDark),
             onPressed: () {
               final val = ref.read(mediaKitProvider).value;
               if (val != null) {
@@ -51,7 +51,7 @@ class MediaKitScreen extends ConsumerWidget {
       ),
       body: asyncKit.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) => Center(child: Text('Error: $err', style: BrandyTypography.bodyMedium)),
+        error: (err, _) => Center(child: Text('Error: $err', style: OddCreatorTypography.bodyMedium)),
         data: (data) => _buildMediaKit(context, data),
       ),
     );
@@ -75,20 +75,20 @@ class MediaKitScreen extends ConsumerWidget {
                 width: 80,
                 height: 80,
                 decoration: const BoxDecoration(
-                  color: BrandyColors.navBar,
+                  color: OddCreatorColors.navBar,
                   shape: BoxShape.circle,
                 ),
                 child: Center(
                   child: Text(
                     (creator['name'] ?? 'U').toString().substring(0, 1).toUpperCase(),
-                    style: BrandyTypography.displayLarge.copyWith(color: Colors.white, fontSize: 32),
+                    style: OddCreatorTypography.displayLarge.copyWith(color: Colors.white, fontSize: 32),
                   ),
                 ),
               ),
               const SizedBox(height: 16),
-              Text(creator['name'] ?? 'Creator', style: BrandyTypography.displayLarge),
+              Text(creator['name'] ?? 'Creator', style: OddCreatorTypography.displayLarge),
               const SizedBox(height: 4),
-              Text(brand['primary_niche'] ?? 'Content Creator', style: BrandyTypography.bodyLarge.copyWith(color: BrandyColors.mintGreenDark, fontWeight: FontWeight.w600)),
+              Text(brand['primary_niche'] ?? 'Content Creator', style: OddCreatorTypography.bodyLarge.copyWith(color: OddCreatorColors.mintGreenDark, fontWeight: FontWeight.w600)),
             ],
           ),
         ),
@@ -96,9 +96,9 @@ class MediaKitScreen extends ConsumerWidget {
 
         // ── Brand Identity ──
         if (brand['brand_summary'] != null) ...[
-          Text('About', style: BrandyTypography.titleMedium),
+          Text('About', style: OddCreatorTypography.titleMedium),
           const SizedBox(height: 12),
-          Text(brand['brand_summary'], style: BrandyTypography.bodyMedium),
+          Text(brand['brand_summary'], style: OddCreatorTypography.bodyMedium),
           const SizedBox(height: 24),
         ],
 
@@ -121,7 +121,7 @@ class MediaKitScreen extends ConsumerWidget {
         const SizedBox(height: 32),
 
         // ── Platforms ──
-        Text('Audience Distribution', style: BrandyTypography.titleMedium),
+        Text('Audience Distribution', style: OddCreatorTypography.titleMedium),
         const SizedBox(height: 12),
         ...platforms.map((p) => Card(
           margin: const EdgeInsets.only(bottom: 8),
@@ -131,13 +131,13 @@ class MediaKitScreen extends ConsumerWidget {
               children: [
                 Icon(
                   p['platform'] == 'instagram' ? Icons.camera_alt_outlined : Icons.play_circle_outline,
-                  color: BrandyColors.textSecondary,
+                  color: OddCreatorColors.textSecondary,
                 ),
                 const SizedBox(width: 12),
-                Text(p['platform'] == 'instagram' ? 'Instagram' : 'YouTube', style: BrandyTypography.titleSmall),
+                Text(p['platform'] == 'instagram' ? 'Instagram' : 'YouTube', style: OddCreatorTypography.titleSmall),
                 const Spacer(),
-                Text(_fmtNum(p['followers'] ?? 0), style: BrandyTypography.bodyLarge.copyWith(fontWeight: FontWeight.w700)),
-                Text(' followers', style: BrandyTypography.bodySmall),
+                Text(_fmtNum(p['followers'] ?? 0), style: OddCreatorTypography.bodyLarge.copyWith(fontWeight: FontWeight.w700)),
+                Text(' followers', style: OddCreatorTypography.bodySmall),
               ],
             ),
           ),
@@ -146,13 +146,13 @@ class MediaKitScreen extends ConsumerWidget {
 
         // ── Audience Persona ──
         if (brand['audience_persona'] != null) ...[
-          Text('The Audience', style: BrandyTypography.titleMedium),
+          Text('The Audience', style: OddCreatorTypography.titleMedium),
           const SizedBox(height: 12),
           Card(
-            color: BrandyColors.brownTanLight.withValues(alpha: 0.2),
+            color: OddCreatorColors.brownTanLight.withValues(alpha: 0.2),
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Text(brand['audience_persona'], style: BrandyTypography.bodyMedium.copyWith(color: BrandyColors.brownTan)),
+              child: Text(brand['audience_persona'], style: OddCreatorTypography.bodyMedium.copyWith(color: OddCreatorColors.brownTan)),
             ),
           ),
           const SizedBox(height: 24),
@@ -160,7 +160,7 @@ class MediaKitScreen extends ConsumerWidget {
 
         // ── Top Content ──
         if (topContent.isNotEmpty) ...[
-          Text('Top Performing Content', style: BrandyTypography.titleMedium),
+          Text('Top Performing Content', style: OddCreatorTypography.titleMedium),
           const SizedBox(height: 12),
           SizedBox(
             height: 200,
@@ -180,15 +180,15 @@ class MediaKitScreen extends ConsumerWidget {
                         child: Container(
                           height: 140,
                           width: 140,
-                          color: BrandyColors.offWhite,
+                          color: OddCreatorColors.offWhite,
                           child: item['thumbnail_url'] != null
                               ? Image.network(item['thumbnail_url'], fit: BoxFit.cover, errorBuilder: (_,__,___) => const Icon(Icons.image))
                               : const Icon(Icons.video_file_outlined),
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Text(item['title'] ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: BrandyTypography.titleSmall),
-                      Text('${_fmtNum(item['views'] ?? 0)} views', style: BrandyTypography.bodySmall),
+                      Text(item['title'] ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: OddCreatorTypography.titleSmall),
+                      Text('${_fmtNum(item['views'] ?? 0)} views', style: OddCreatorTypography.bodySmall),
                     ],
                   ),
                 );
@@ -205,16 +205,16 @@ class MediaKitScreen extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: BrandyColors.offWhite,
+          color: OddCreatorColors.offWhite,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: BrandyColors.cardBorder),
+          border: Border.all(color: OddCreatorColors.cardBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(value, style: BrandyTypography.displayMedium.copyWith(fontSize: 24)),
+            Text(value, style: OddCreatorTypography.displayMedium.copyWith(fontSize: 24)),
             const SizedBox(height: 4),
-            Text(label, style: BrandyTypography.bodySmall),
+            Text(label, style: OddCreatorTypography.bodySmall),
           ],
         ),
       ),

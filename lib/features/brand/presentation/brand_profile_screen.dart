@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../core/network/dio_client.dart';
 
 final brandProfileProvider = FutureProvider<Map<String, dynamic>>((ref) async {
@@ -18,7 +18,7 @@ class BrandProfileScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Brand Profile', style: BrandyTypography.displayMedium),
+        title: Text('Brand Profile', style: OddCreatorTypography.displayMedium),
         actions: [
           IconButton(
             onPressed: () async {
@@ -33,11 +33,11 @@ class BrandProfileScreen extends ConsumerWidget {
             icon: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: BrandyColors.offWhite,
+                color: OddCreatorColors.offWhite,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: BrandyColors.cardBorder),
+                border: Border.all(color: OddCreatorColors.cardBorder),
               ),
-              child: const Icon(Icons.refresh_rounded, size: 18, color: BrandyColors.textSecondary),
+              child: const Icon(Icons.refresh_rounded, size: 18, color: OddCreatorColors.textSecondary),
             ),
           ),
           IconButton(
@@ -45,11 +45,11 @@ class BrandProfileScreen extends ConsumerWidget {
             icon: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: BrandyColors.offWhite,
+                color: OddCreatorColors.offWhite,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: BrandyColors.cardBorder),
+                border: Border.all(color: OddCreatorColors.cardBorder),
               ),
-              child: const Icon(Icons.picture_as_pdf_outlined, size: 18, color: BrandyColors.mintGreenDark),
+              child: const Icon(Icons.picture_as_pdf_outlined, size: 18, color: OddCreatorColors.mintGreenDark),
             ),
           ),
           const SizedBox(width: 8),
@@ -57,7 +57,7 @@ class BrandProfileScreen extends ConsumerWidget {
       ),
       body: asyncProfile.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) => Center(child: Text('Error: $err', style: BrandyTypography.bodyMedium)),
+        error: (err, _) => Center(child: Text('Error: $err', style: OddCreatorTypography.bodyMedium)),
         data: (data) {
           if (data['exists'] == false) {
             return _buildEmptyState();
@@ -79,17 +79,17 @@ class BrandProfileScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: BrandyColors.mintGreen.withValues(alpha: 0.15),
+                color: OddCreatorColors.mintGreen.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.person_outline_rounded, size: 48, color: BrandyColors.mintGreenDark),
+              child: const Icon(Icons.person_outline_rounded, size: 48, color: OddCreatorColors.mintGreenDark),
             ),
             const SizedBox(height: 24),
-            Text('No Brand Profile Yet', style: BrandyTypography.titleLarge),
+            Text('No Brand Profile Yet', style: OddCreatorTypography.titleLarge),
             const SizedBox(height: 8),
             Text(
               'Connect your platforms and sync content to generate your AI-powered brand identity.',
-              style: BrandyTypography.bodyMedium,
+              style: OddCreatorTypography.bodyMedium,
               textAlign: TextAlign.center,
             ),
           ],
@@ -104,10 +104,10 @@ class BrandProfileScreen extends ConsumerWidget {
       children: [
         // ── Brand summary card ──
         Card(
-          color: BrandyColors.mintGreen.withValues(alpha: 0.1),
+          color: OddCreatorColors.mintGreen.withValues(alpha: 0.1),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: BrandyColors.mintGreenDark.withValues(alpha: 0.2)),
+            side: BorderSide(color: OddCreatorColors.mintGreenDark.withValues(alpha: 0.2)),
           ),
           child: Padding(
             padding: const EdgeInsets.all(20.0),
@@ -119,17 +119,17 @@ class BrandProfileScreen extends ConsumerWidget {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: BrandyColors.mintGreenDark.withValues(alpha: 0.15),
+                        color: OddCreatorColors.mintGreenDark.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(Icons.auto_awesome_rounded, color: BrandyColors.mintGreenDark, size: 18),
+                      child: const Icon(Icons.auto_awesome_rounded, color: OddCreatorColors.mintGreenDark, size: 18),
                     ),
                     const SizedBox(width: 12),
-                    Text('Brand Identity', style: BrandyTypography.titleMedium),
+                    Text('Brand Identity', style: OddCreatorTypography.titleMedium),
                   ],
                 ),
                 const SizedBox(height: 14),
-                Text(profile['brand_summary'] ?? 'Profile generating...', style: BrandyTypography.bodyLarge),
+                Text(profile['brand_summary'] ?? 'Profile generating...', style: OddCreatorTypography.bodyLarge),
               ],
             ),
           ),
@@ -143,7 +143,7 @@ class BrandProfileScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Niche & Style', style: BrandyTypography.titleMedium),
+                Text('Niche & Style', style: OddCreatorTypography.titleMedium),
                 const SizedBox(height: 14),
                 _buildLabelValue('Primary Niche', profile['primary_niche'] ?? 'Unknown'),
                 const SizedBox(height: 10),
@@ -175,17 +175,17 @@ class BrandProfileScreen extends ConsumerWidget {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: BrandyColors.brownTanLight.withValues(alpha: 0.5),
+                        color: OddCreatorColors.brownTanLight.withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(Icons.speed_rounded, color: BrandyColors.brownTan, size: 18),
+                      child: const Icon(Icons.speed_rounded, color: OddCreatorColors.brownTan, size: 18),
                     ),
                     const SizedBox(width: 12),
-                    Text('Brand Consistency', style: BrandyTypography.titleMedium),
+                    Text('Brand Consistency', style: OddCreatorTypography.titleMedium),
                     const Spacer(),
                     Text(
                       '${(profile['brand_consistency_score'] ?? 0).toInt()}%',
-                      style: BrandyTypography.stat,
+                      style: OddCreatorTypography.stat,
                     ),
                   ],
                 ),
@@ -194,8 +194,8 @@ class BrandProfileScreen extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(6),
                   child: LinearProgressIndicator(
                     value: (profile['brand_consistency_score'] ?? 0) / 100,
-                    backgroundColor: BrandyColors.offWhite,
-                    color: BrandyColors.mintGreenDark,
+                    backgroundColor: OddCreatorColors.offWhite,
+                    color: OddCreatorColors.mintGreenDark,
                     minHeight: 8,
                   ),
                 ),
@@ -208,9 +208,9 @@ class BrandProfileScreen extends ConsumerWidget {
         // ── Strengths & Weaknesses ──
         Row(
           children: [
-            Expanded(child: _buildListCard('Strengths', profile['strengths'] as List? ?? [], BrandyColors.mintGreenDark)),
+            Expanded(child: _buildListCard('Strengths', profile['strengths'] as List? ?? [], OddCreatorColors.mintGreenDark)),
             const SizedBox(width: 12),
-            Expanded(child: _buildListCard('Weaknesses', profile['weaknesses'] as List? ?? [], BrandyColors.error)),
+            Expanded(child: _buildListCard('Weaknesses', profile['weaknesses'] as List? ?? [], OddCreatorColors.error)),
           ],
         ),
         const SizedBox(height: 16),
@@ -225,13 +225,13 @@ class BrandProfileScreen extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.groups_outlined, color: BrandyColors.brownTan, size: 20),
+                      const Icon(Icons.groups_outlined, color: OddCreatorColors.brownTan, size: 20),
                       const SizedBox(width: 10),
-                      Text('Audience Persona', style: BrandyTypography.titleMedium),
+                      Text('Audience Persona', style: OddCreatorTypography.titleMedium),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  Text(profile['audience_persona'], style: BrandyTypography.bodyMedium),
+                  Text(profile['audience_persona'], style: OddCreatorTypography.bodyMedium),
                 ],
               ),
             ),
@@ -246,7 +246,7 @@ class BrandProfileScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Voice & Tone', style: BrandyTypography.titleMedium),
+                  Text('Voice & Tone', style: OddCreatorTypography.titleMedium),
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
@@ -264,8 +264,8 @@ class BrandProfileScreen extends ConsumerWidget {
   Widget _buildLabelValue(String label, String value) {
     return Row(
       children: [
-        Text('$label: ', style: BrandyTypography.bodySmall),
-        Text(value, style: BrandyTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
+        Text('$label: ', style: OddCreatorTypography.bodySmall),
+        Text(value, style: OddCreatorTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
       ],
     );
   }
@@ -274,11 +274,11 @@ class BrandProfileScreen extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: BrandyColors.offWhite,
+        color: OddCreatorColors.offWhite,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: BrandyColors.cardBorder),
+        border: Border.all(color: OddCreatorColors.cardBorder),
       ),
-      child: Text(text, style: BrandyTypography.bodySmall.copyWith(fontWeight: FontWeight.w500)),
+      child: Text(text, style: OddCreatorTypography.bodySmall.copyWith(fontWeight: FontWeight.w500)),
     );
   }
 
@@ -289,7 +289,7 @@ class BrandProfileScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: BrandyTypography.titleSmall.copyWith(color: accentColor)),
+            Text(title, style: OddCreatorTypography.titleSmall.copyWith(color: accentColor)),
             const SizedBox(height: 10),
             ...items.take(4).map((item) => Padding(
               padding: const EdgeInsets.only(bottom: 6.0),
@@ -298,12 +298,12 @@ class BrandProfileScreen extends ConsumerWidget {
                 children: [
                   Icon(Icons.circle, size: 6, color: accentColor),
                   const SizedBox(width: 8),
-                  Expanded(child: Text(item.toString(), style: BrandyTypography.bodySmall)),
+                  Expanded(child: Text(item.toString(), style: OddCreatorTypography.bodySmall)),
                 ],
               ),
             )),
             if (items.isEmpty)
-              Text('Not yet analyzed', style: BrandyTypography.bodySmall),
+              Text('Not yet analyzed', style: OddCreatorTypography.bodySmall),
           ],
         ),
       ),

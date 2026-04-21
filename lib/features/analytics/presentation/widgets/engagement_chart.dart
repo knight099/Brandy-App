@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
-import '../../../../core/theme/brandy_theme.dart';
+import '../../../../core/theme/oddcreator_theme.dart';
 
 class EngagementChart extends StatelessWidget {
   final List<dynamic> series;
@@ -15,9 +15,9 @@ class EngagementChart extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.bar_chart_rounded, size: 40, color: BrandyColors.textMuted.withOpacity(0.4)),
+              Icon(Icons.bar_chart_rounded, size: 40, color: OddCreatorColors.textMuted.withOpacity(0.4)),
               const SizedBox(height: 12),
-              Text('No data yet', style: BrandyTypography.bodyMedium),
+              Text('No data yet', style: OddCreatorTypography.bodyMedium),
             ],
           ),
         ),
@@ -41,7 +41,7 @@ class EngagementChart extends StatelessWidget {
                 return touchedSpots.map((spot) {
                   return LineTooltipItem(
                     spot.y.toInt().toString(),
-                    BrandyTypography.bodySmall.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
+                    OddCreatorTypography.bodySmall.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
                   );
                 }).toList();
               },
@@ -56,7 +56,7 @@ class EngagementChart extends StatelessWidget {
                 reservedSize: 40,
                 getTitlesWidget: (value, meta) => Text(
                   _formatNumber(value),
-                  style: BrandyTypography.bodySmall,
+                  style: OddCreatorTypography.bodySmall,
                 ),
               ),
             ),
@@ -68,7 +68,7 @@ class EngagementChart extends StatelessWidget {
             horizontalInterval: null,
             getDrawingHorizontalLine: (value) {
               return FlLine(
-                color: BrandyColors.divider,
+                color: OddCreatorColors.divider,
                 strokeWidth: 1,
                 dashArray: [5, 5],
               );
@@ -80,7 +80,7 @@ class EngagementChart extends StatelessWidget {
               spots: spots,
               isCurved: true,
               curveSmoothness: 0.35,
-              color: BrandyColors.chartLine,
+              color: OddCreatorColors.chartLine,
               barWidth: 3,
               isStrokeCapRound: true,
               belowBarData: BarAreaData(
@@ -89,8 +89,8 @@ class EngagementChart extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    BrandyColors.chartLine.withOpacity(0.25),
-                    BrandyColors.chartLine.withOpacity(0.02),
+                    OddCreatorColors.chartLine.withOpacity(0.25),
+                    OddCreatorColors.chartLine.withOpacity(0.02),
                   ],
                 ),
               ),

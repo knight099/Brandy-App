@@ -4,7 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:dio/dio.dart';
 import 'dart:io';
 
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../core/network/dio_client.dart';
 
 class CreatorStudioScreen extends ConsumerStatefulWidget {
@@ -102,17 +102,17 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Creator Studio', style: BrandyTypography.displayMedium),
+        title: Text('Creator Studio', style: OddCreatorTypography.displayMedium),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: BrandyColors.offWhite,
+              color: OddCreatorColors.offWhite,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: BrandyColors.cardBorder),
+              border: Border.all(color: OddCreatorColors.cardBorder),
             ),
-            child: const Icon(Icons.arrow_back_ios_new, size: 16, color: BrandyColors.textSecondary),
+            child: const Icon(Icons.arrow_back_ios_new, size: 16, color: OddCreatorColors.textSecondary),
           ),
         ),
       ),
@@ -121,9 +121,9 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Pre-Publish Analyzer', style: BrandyTypography.titleLarge),
+            Text('Pre-Publish Analyzer', style: OddCreatorTypography.titleLarge),
             const SizedBox(height: 8),
-            Text('Upload your video before posting to get actionable AI feedback and auto-generated captions.', style: BrandyTypography.bodyMedium),
+            Text('Upload your video before posting to get actionable AI feedback and auto-generated captions.', style: OddCreatorTypography.bodyMedium),
             const SizedBox(height: 24),
 
             // ── Upload Box ──
@@ -132,10 +132,10 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
               child: Container(
                 height: 160,
                 decoration: BoxDecoration(
-                  color: BrandyColors.offWhite,
+                  color: OddCreatorColors.offWhite,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: _selectedVideo != null ? BrandyColors.mintGreenDark : BrandyColors.cardBorder,
+                    color: _selectedVideo != null ? OddCreatorColors.mintGreenDark : OddCreatorColors.cardBorder,
                     width: _selectedVideo != null ? 2 : 1,
                   ),
                 ),
@@ -145,14 +145,14 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
                     Icon(
                       _selectedVideo != null ? Icons.check_circle_outline : Icons.cloud_upload_outlined,
                       size: 48,
-                      color: _selectedVideo != null ? BrandyColors.mintGreenDark : BrandyColors.textMuted,
+                      color: _selectedVideo != null ? OddCreatorColors.mintGreenDark : OddCreatorColors.textMuted,
                     ),
                     const SizedBox(height: 12),
                     Text(
                       _selectedVideo != null 
                           ? _selectedVideo!.path.split('/').last 
                           : 'Tap to select a video file',
-                      style: BrandyTypography.bodyMedium.copyWith(
+                      style: OddCreatorTypography.bodyMedium.copyWith(
                         fontWeight: _selectedVideo != null ? FontWeight.w600 : FontWeight.w400,
                       ),
                       textAlign: TextAlign.center,
@@ -172,7 +172,7 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
                     : const Icon(Icons.auto_awesome),
                 label: Text(_isUploading ? 'Analyzing via Gemini...' : 'Analyze Video'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: BrandyColors.navBar,
+                  backgroundColor: OddCreatorColors.navBar,
                   minimumSize: const Size(double.infinity, 54),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                 ),
@@ -189,9 +189,9 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.check_circle, color: BrandyColors.mintGreenDark, size: 20),
+                          const Icon(Icons.check_circle, color: OddCreatorColors.mintGreenDark, size: 20),
                           const SizedBox(width: 8),
-                          Text('Analysis Complete', style: BrandyTypography.titleMedium),
+                          Text('Analysis Complete', style: OddCreatorTypography.titleMedium),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -210,21 +210,21 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
                       ),
                       const SizedBox(height: 16),
 
-                      Text('Strengths', style: BrandyTypography.titleSmall.copyWith(color: BrandyColors.mintGreenDark)),
+                      Text('Strengths', style: OddCreatorTypography.titleSmall.copyWith(color: OddCreatorColors.mintGreenDark)),
                       const SizedBox(height: 4),
-                      ...(_analysisResult!['strengths'] as List? ?? []).map((s) => Text('• $s', style: BrandyTypography.bodySmall)),
+                      ...(_analysisResult!['strengths'] as List? ?? []).map((s) => Text('• $s', style: OddCreatorTypography.bodySmall)),
                       
                       const SizedBox(height: 12),
-                      Text('How to Improve', style: BrandyTypography.titleSmall.copyWith(color: const Color(0xFFE1306C))),
+                      Text('How to Improve', style: OddCreatorTypography.titleSmall.copyWith(color: const Color(0xFFE1306C))),
                       const SizedBox(height: 4),
-                      ...(_analysisResult!['improvements'] as List? ?? []).map((i) => Text('• $i', style: BrandyTypography.bodySmall)),
+                      ...(_analysisResult!['improvements'] as List? ?? []).map((i) => Text('• $i', style: OddCreatorTypography.bodySmall)),
                     ],
                   ),
                 ),
               ),
 
               const SizedBox(height: 24),
-              Text('Generate AI Captions', style: BrandyTypography.titleLarge),
+              Text('Generate AI Captions', style: OddCreatorTypography.titleLarge),
               const SizedBox(height: 12),
               
               // Platform selector
@@ -244,7 +244,7 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
                     : const Icon(Icons.notes),
                 label: Text(_isGeneratingCaptions ? 'Writing Captions...' : 'Generate Captions'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: BrandyColors.brownTan,
+                  backgroundColor: OddCreatorColors.brownTan,
                   minimumSize: const Size(double.infinity, 54),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                 ),
@@ -255,7 +255,7 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
                 const SizedBox(height: 20),
                 ...(_captions!).map((cap) => Card(
                   margin: const EdgeInsets.only(bottom: 12),
-                  color: BrandyColors.mintGreen.withValues(alpha: 0.1),
+                  color: OddCreatorColors.mintGreen.withValues(alpha: 0.1),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
@@ -267,18 +267,18 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
-                                color: BrandyColors.mintGreenDark.withValues(alpha: 0.2),
+                                color: OddCreatorColors.mintGreenDark.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(6),
                               ),
-                              child: Text(cap['style']?.toString().toUpperCase() ?? '', style: BrandyTypography.bodySmall.copyWith(fontSize: 10, fontWeight: FontWeight.w600, color: BrandyColors.mintGreenDark)),
+                              child: Text(cap['style']?.toString().toUpperCase() ?? '', style: OddCreatorTypography.bodySmall.copyWith(fontSize: 10, fontWeight: FontWeight.w600, color: OddCreatorColors.mintGreenDark)),
                             ),
-                            Text('Engagement: ${cap['estimated_engagement']}', style: BrandyTypography.bodySmall),
+                            Text('Engagement: ${cap['estimated_engagement']}', style: OddCreatorTypography.bodySmall),
                           ],
                         ),
                         const SizedBox(height: 12),
-                        Text(cap['caption'] ?? '', style: BrandyTypography.bodyMedium),
+                        Text(cap['caption'] ?? '', style: OddCreatorTypography.bodyMedium),
                         const SizedBox(height: 12),
-                        Text((cap['hashtags'] as List? ?? []).map((h) => '#$h').join(' '), style: BrandyTypography.bodySmall.copyWith(color: BrandyColors.navBar)),
+                        Text((cap['hashtags'] as List? ?? []).map((h) => '#$h').join(' '), style: OddCreatorTypography.bodySmall.copyWith(color: OddCreatorColors.navBar)),
                       ],
                     ),
                   ),
@@ -295,15 +295,15 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: BrandyColors.offWhite,
+        color: OddCreatorColors.offWhite,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: BrandyTypography.bodySmall),
+          Text(label, style: OddCreatorTypography.bodySmall),
           const SizedBox(height: 4),
-          Text(value, style: BrandyTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
+          Text(value, style: OddCreatorTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
         ],
       ),
     );
@@ -316,14 +316,14 @@ class _CreatorStudioScreenState extends ConsumerState<CreatorStudioScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? BrandyColors.navBar : Colors.transparent,
+          color: isSelected ? OddCreatorColors.navBar : Colors.transparent,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: isSelected ? BrandyColors.navBar : BrandyColors.cardBorder),
+          border: Border.all(color: isSelected ? OddCreatorColors.navBar : OddCreatorColors.cardBorder),
         ),
         child: Text(
           label,
-          style: BrandyTypography.bodySmall.copyWith(
-            color: isSelected ? Colors.white : BrandyColors.textSecondary,
+          style: OddCreatorTypography.bodySmall.copyWith(
+            color: isSelected ? Colors.white : OddCreatorColors.textSecondary,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
           ),
         ),

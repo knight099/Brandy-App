@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../core/network/dio_client.dart';
 
 final recommendationsProvider = FutureProvider.family<Map<String, dynamic>, String?>((ref, category) async {
@@ -36,7 +36,7 @@ class _RecommendationFeedScreenState extends ConsumerState<RecommendationFeedScr
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('AI Insights', style: BrandyTypography.displayMedium),
+        title: Text('AI Insights', style: OddCreatorTypography.displayMedium),
         actions: [
           IconButton(
             onPressed: () async {
@@ -51,11 +51,11 @@ class _RecommendationFeedScreenState extends ConsumerState<RecommendationFeedScr
             icon: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: BrandyColors.offWhite,
+                color: OddCreatorColors.offWhite,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: BrandyColors.cardBorder),
+                border: Border.all(color: OddCreatorColors.cardBorder),
               ),
-              child: const Icon(Icons.auto_fix_high_rounded, size: 18, color: BrandyColors.textSecondary),
+              child: const Icon(Icons.auto_fix_high_rounded, size: 18, color: OddCreatorColors.textSecondary),
             ),
           ),
           const SizedBox(width: 8),
@@ -82,18 +82,18 @@ class _RecommendationFeedScreenState extends ConsumerState<RecommendationFeedScr
                     duration: const Duration(milliseconds: 200),
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(
-                      color: isActive ? BrandyColors.navBar : BrandyColors.offWhite,
+                      color: isActive ? OddCreatorColors.navBar : OddCreatorColors.offWhite,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: isActive ? BrandyColors.navBar : BrandyColors.cardBorder),
+                      border: Border.all(color: isActive ? OddCreatorColors.navBar : OddCreatorColors.cardBorder),
                     ),
                     child: Row(
                       children: [
-                        Icon(icon, size: 16, color: isActive ? Colors.white : BrandyColors.textSecondary),
+                        Icon(icon, size: 16, color: isActive ? Colors.white : OddCreatorColors.textSecondary),
                         const SizedBox(width: 6),
                         Text(
                           label,
-                          style: BrandyTypography.bodySmall.copyWith(
-                            color: isActive ? Colors.white : BrandyColors.textSecondary,
+                          style: OddCreatorTypography.bodySmall.copyWith(
+                            color: isActive ? Colors.white : OddCreatorColors.textSecondary,
                             fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
                           ),
                         ),
@@ -110,7 +110,7 @@ class _RecommendationFeedScreenState extends ConsumerState<RecommendationFeedScr
           Expanded(
             child: asyncRecs.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (err, _) => Center(child: Text('Error: $err', style: BrandyTypography.bodyMedium)),
+              error: (err, _) => Center(child: Text('Error: $err', style: OddCreatorTypography.bodyMedium)),
               data: (data) {
                 final items = data['items'] as List? ?? [];
                 if (items.isEmpty) {
@@ -118,11 +118,11 @@ class _RecommendationFeedScreenState extends ConsumerState<RecommendationFeedScr
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.auto_awesome_outlined, size: 48, color: BrandyColors.textMuted.withValues(alpha: 0.4)),
+                        Icon(Icons.auto_awesome_outlined, size: 48, color: OddCreatorColors.textMuted.withValues(alpha: 0.4)),
                         const SizedBox(height: 20),
-                        Text('No recommendations yet', style: BrandyTypography.titleLarge),
+                        Text('No recommendations yet', style: OddCreatorTypography.titleLarge),
                         const SizedBox(height: 8),
-                        Text('Sync content to generate AI insights.', style: BrandyTypography.bodyMedium),
+                        Text('Sync content to generate AI insights.', style: OddCreatorTypography.bodyMedium),
                       ],
                     ),
                   );
@@ -172,12 +172,12 @@ class _RecommendationCard extends StatelessWidget {
               children: [
                 _categoryIcon(category),
                 const SizedBox(width: 12),
-                Expanded(child: Text(item['title'] ?? '', style: BrandyTypography.titleMedium)),
+                Expanded(child: Text(item['title'] ?? '', style: OddCreatorTypography.titleMedium)),
                 _priorityBadge(priority),
               ],
             ),
             const SizedBox(height: 12),
-            Text(item['description'] ?? '', style: BrandyTypography.bodyMedium),
+            Text(item['description'] ?? '', style: OddCreatorTypography.bodyMedium),
             const SizedBox(height: 14),
 
             // Actions
@@ -213,12 +213,12 @@ class _RecommendationCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
-                      color: BrandyColors.offWhite,
+                      color: OddCreatorColors.offWhite,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       feedback == 'helpful' ? '👍 Helpful' : '👎 Not helpful',
-                      style: BrandyTypography.bodySmall,
+                      style: OddCreatorTypography.bodySmall,
                     ),
                   ),
                 ],
@@ -248,11 +248,11 @@ class _RecommendationCard extends StatelessWidget {
         break;
       case 'engagement_tactic':
         icon = Icons.trending_up_outlined;
-        color = BrandyColors.mintGreenDark;
+        color = OddCreatorColors.mintGreenDark;
         break;
       default:
         icon = Icons.auto_awesome_outlined;
-        color = BrandyColors.brownTan;
+        color = OddCreatorColors.brownTan;
     }
     return Container(
       padding: const EdgeInsets.all(8),
@@ -268,13 +268,13 @@ class _RecommendationCard extends StatelessWidget {
     Color color;
     switch (priority) {
       case 'high':
-        color = BrandyColors.error;
+        color = OddCreatorColors.error;
         break;
       case 'medium':
         color = const Color(0xFFF59E0B);
         break;
       default:
-        color = BrandyColors.textMuted;
+        color = OddCreatorColors.textMuted;
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -284,7 +284,7 @@ class _RecommendationCard extends StatelessWidget {
       ),
       child: Text(
         priority.toUpperCase(),
-        style: BrandyTypography.bodySmall.copyWith(color: color, fontWeight: FontWeight.w600, fontSize: 10),
+        style: OddCreatorTypography.bodySmall.copyWith(color: color, fontWeight: FontWeight.w600, fontSize: 10),
       ),
     );
   }
@@ -295,16 +295,16 @@ class _RecommendationCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: BrandyColors.offWhite,
+          color: OddCreatorColors.offWhite,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: BrandyColors.cardBorder),
+          border: Border.all(color: OddCreatorColors.cardBorder),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 14, color: BrandyColors.textSecondary),
+            Icon(icon, size: 14, color: OddCreatorColors.textSecondary),
             const SizedBox(width: 4),
-            Text(label, style: BrandyTypography.bodySmall.copyWith(fontWeight: FontWeight.w500)),
+            Text(label, style: OddCreatorTypography.bodySmall.copyWith(fontWeight: FontWeight.w500)),
           ],
         ),
       ),

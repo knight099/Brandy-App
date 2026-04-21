@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../providers/analytics_provider.dart';
 import 'content_list_screen.dart';
 import 'widgets/engagement_chart.dart';
@@ -23,7 +23,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Analytics', style: BrandyTypography.displayMedium),
+        title: Text('Analytics', style: OddCreatorTypography.displayMedium),
       ),
       body: analyticsState.isLoading && analyticsState.engagementSeries == null
           ? const Center(child: CircularProgressIndicator())
@@ -42,9 +42,9 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                   ),
                   const SizedBox(height: 24),
 
-                  Text('Engagement Overview', style: BrandyTypography.titleLarge),
+                  Text('Engagement Overview', style: OddCreatorTypography.titleLarge),
                   const SizedBox(height: 4),
-                  Text('Track your performance over time.', style: BrandyTypography.bodyMedium),
+                  Text('Track your performance over time.', style: OddCreatorTypography.bodyMedium),
                   const SizedBox(height: 20),
 
                   // ── Time range selector ──
@@ -71,13 +71,13 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                               Container(
                                 padding: const EdgeInsets.all(8),
                                 decoration: BoxDecoration(
-                                  color: BrandyColors.mintGreen.withValues(alpha: 0.2),
+                                  color: OddCreatorColors.mintGreen.withValues(alpha: 0.2),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
-                                child: const Icon(Icons.show_chart_rounded, color: BrandyColors.mintGreenDark, size: 18),
+                                child: const Icon(Icons.show_chart_rounded, color: OddCreatorColors.mintGreenDark, size: 18),
                               ),
                               const SizedBox(width: 12),
-                              Text('Engagement Trend', style: BrandyTypography.titleMedium),
+                              Text('Engagement Trend', style: OddCreatorTypography.titleMedium),
                             ],
                           ),
                           const SizedBox(height: 20),
@@ -105,7 +105,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                        side: const BorderSide(color: BrandyColors.cardBorder),
+                        side: const BorderSide(color: OddCreatorColors.cardBorder),
                       ),
                     ),
                   ),
@@ -126,16 +126,16 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         decoration: BoxDecoration(
-          color: isActive ? BrandyColors.navBar : BrandyColors.offWhite,
+          color: isActive ? OddCreatorColors.navBar : OddCreatorColors.offWhite,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isActive ? BrandyColors.navBar : BrandyColors.cardBorder,
+            color: isActive ? OddCreatorColors.navBar : OddCreatorColors.cardBorder,
           ),
         ),
         child: Text(
           label,
-          style: BrandyTypography.bodyMedium.copyWith(
-            color: isActive ? Colors.white : BrandyColors.textSecondary,
+          style: OddCreatorTypography.bodyMedium.copyWith(
+            color: isActive ? Colors.white : OddCreatorColors.textSecondary,
             fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
           ),
         ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../providers/auth_provider.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -11,7 +11,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Settings', style: BrandyTypography.displayMedium),
+        title: Text('Settings', style: OddCreatorTypography.displayMedium),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
@@ -51,10 +51,10 @@ class SettingsScreen extends ConsumerWidget {
                   trailing: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: BrandyColors.mintGreen.withValues(alpha: 0.2),
+                      color: OddCreatorColors.mintGreen.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Text('Linked', style: BrandyTypography.bodySmall.copyWith(color: BrandyColors.mintGreenDark, fontWeight: FontWeight.w600, fontSize: 10)),
+                    child: Text('Linked', style: OddCreatorTypography.bodySmall.copyWith(color: OddCreatorColors.mintGreenDark, fontWeight: FontWeight.w600, fontSize: 10)),
                   ),
                   onTap: () {},
                 ),
@@ -66,11 +66,11 @@ class SettingsScreen extends ConsumerWidget {
                   trailing: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: BrandyColors.offWhite,
+                      color: OddCreatorColors.offWhite,
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: BrandyColors.cardBorder),
+                      border: Border.all(color: OddCreatorColors.cardBorder),
                     ),
-                    child: Text('Connect', style: BrandyTypography.bodySmall.copyWith(fontWeight: FontWeight.w600, fontSize: 10)),
+                    child: Text('Connect', style: OddCreatorTypography.bodySmall.copyWith(fontWeight: FontWeight.w600, fontSize: 10)),
                   ),
                   onTap: () {},
                 ),
@@ -91,7 +91,7 @@ class SettingsScreen extends ConsumerWidget {
                   trailing: Switch(
                     value: true,
                     onChanged: (val) {},
-                    activeColor: BrandyColors.mintGreenDark,
+                    activeColor: OddCreatorColors.mintGreenDark,
                   ),
                   onTap: () {},
                 ),
@@ -103,7 +103,7 @@ class SettingsScreen extends ConsumerWidget {
                   trailing: Switch(
                     value: true,
                     onChanged: (val) {},
-                    activeColor: BrandyColors.mintGreenDark,
+                    activeColor: OddCreatorColors.mintGreenDark,
                   ),
                   onTap: () {},
                 ),
@@ -112,7 +112,7 @@ class SettingsScreen extends ConsumerWidget {
                   icon: Icons.delete_outline,
                   title: 'Delete Account',
                   subtitle: 'Permanently remove all data',
-                  titleColor: BrandyColors.error,
+                  titleColor: OddCreatorColors.error,
                   onTap: () => _showDeleteConfirmation(context),
                 ),
               ],
@@ -127,7 +127,7 @@ class SettingsScreen extends ConsumerWidget {
               children: [
                 _settingsTile(
                   icon: Icons.info_outline,
-                  title: 'About BrandPulse',
+                  title: 'About OddCreator',
                   subtitle: 'Version 1.0.0',
                   onTap: () {},
                 ),
@@ -154,8 +154,8 @@ class SettingsScreen extends ConsumerWidget {
               icon: const Icon(Icons.logout_rounded, size: 18),
               label: const Text('Sign Out'),
               style: OutlinedButton.styleFrom(
-                foregroundColor: BrandyColors.error,
-                side: BorderSide(color: BrandyColors.error.withValues(alpha: 0.3)),
+                foregroundColor: OddCreatorColors.error,
+                side: BorderSide(color: OddCreatorColors.error.withValues(alpha: 0.3)),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
             ),
@@ -163,8 +163,8 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 12),
           Center(
             child: Text(
-              'BrandPulse AI v1.0.0 • Made for creators',
-              style: BrandyTypography.bodySmall.copyWith(color: BrandyColors.textMuted),
+              'OddCreator AI v1.0.0 • Made for creators',
+              style: OddCreatorTypography.bodySmall.copyWith(color: OddCreatorColors.textMuted),
             ),
           ),
         ],
@@ -175,7 +175,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget _sectionLabel(String label) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10, left: 4),
-      child: Text(label, style: BrandyTypography.titleSmall.copyWith(color: BrandyColors.textMuted)),
+      child: Text(label, style: OddCreatorTypography.titleSmall.copyWith(color: OddCreatorColors.textMuted)),
     );
   }
 
@@ -192,14 +192,14 @@ class SettingsScreen extends ConsumerWidget {
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: BrandyColors.offWhite,
+          color: OddCreatorColors.offWhite,
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Icon(icon, size: 20, color: titleColor ?? BrandyColors.textSecondary),
+        child: Icon(icon, size: 20, color: titleColor ?? OddCreatorColors.textSecondary),
       ),
-      title: Text(title, style: BrandyTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600, color: titleColor)),
-      subtitle: subtitle != null ? Text(subtitle, style: BrandyTypography.bodySmall) : null,
-      trailing: trailing ?? const Icon(Icons.chevron_right_rounded, color: BrandyColors.textMuted),
+      title: Text(title, style: OddCreatorTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600, color: titleColor)),
+      subtitle: subtitle != null ? Text(subtitle, style: OddCreatorTypography.bodySmall) : null,
+      trailing: trailing ?? const Icon(Icons.chevron_right_rounded, color: OddCreatorColors.textMuted),
       onTap: onTap,
     );
   }
@@ -208,16 +208,16 @@ class SettingsScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Delete Account?', style: BrandyTypography.titleLarge),
+        title: Text('Delete Account?', style: OddCreatorTypography.titleLarge),
         content: Text(
           'This will permanently delete your account and all associated data. This action cannot be undone.',
-          style: BrandyTypography.bodyMedium,
+          style: OddCreatorTypography.bodyMedium,
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Delete', style: TextStyle(color: BrandyColors.error)),
+            child: Text('Delete', style: TextStyle(color: OddCreatorColors.error)),
           ),
         ],
       ),

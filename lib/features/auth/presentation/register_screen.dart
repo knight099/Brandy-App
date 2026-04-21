@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/theme/brandy_theme.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 import '../../../providers/auth_provider.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
@@ -39,64 +40,76 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               // ── Back button ──
               IconButton(
                 onPressed: () => context.pop(),
-                icon: const Icon(Icons.arrow_back_ios_new, color: BrandyColors.textSecondary, size: 20),
+                icon: const Icon(Icons.arrow_back_ios_new, color: OddCreatorColors.textSecondary, size: 20),
                 style: IconButton.styleFrom(
-                  backgroundColor: BrandyColors.offWhite,
+                  backgroundColor: OddCreatorColors.offWhite,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
               ),
               const SizedBox(height: 24),
 
+              Center(
+                child: Hero(
+                  tag: 'app_logo',
+                  child: SvgPicture.asset(
+                    'assets/logo/oddcreator_icon.svg',
+                    width: 80,
+                    height: 80,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+
               // ── Header ──
-              Text('Create Account', style: BrandyTypography.displayLarge),
+              Text('Create Account', style: OddCreatorTypography.displayLarge),
               const SizedBox(height: 8),
               Text(
-                'Join BrandPulse and start crafting your creator identity.',
-                style: BrandyTypography.bodyMedium,
+                'Join OddCreator and start crafting your creator identity.',
+                style: OddCreatorTypography.bodyMedium,
               ),
               const SizedBox(height: 40),
 
               // ── Full name ──
-              Text('Full Name', style: BrandyTypography.titleSmall),
+              Text('Full Name', style: OddCreatorTypography.titleSmall),
               const SizedBox(height: 8),
               TextField(
                 controller: _fullNameController,
-                style: BrandyTypography.bodyLarge,
+                style: OddCreatorTypography.bodyLarge,
                 decoration: const InputDecoration(
                   hintText: 'Jane Doe',
-                  prefixIcon: Icon(Icons.person_outline, color: BrandyColors.textMuted),
+                  prefixIcon: Icon(Icons.person_outline, color: OddCreatorColors.textMuted),
                 ),
               ),
               const SizedBox(height: 20),
 
               // ── Email ──
-              Text('Email', style: BrandyTypography.titleSmall),
+              Text('Email', style: OddCreatorTypography.titleSmall),
               const SizedBox(height: 8),
               TextField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
-                style: BrandyTypography.bodyLarge,
+                style: OddCreatorTypography.bodyLarge,
                 decoration: const InputDecoration(
                   hintText: 'you@example.com',
-                  prefixIcon: Icon(Icons.mail_outline, color: BrandyColors.textMuted),
+                  prefixIcon: Icon(Icons.mail_outline, color: OddCreatorColors.textMuted),
                 ),
               ),
               const SizedBox(height: 20),
 
               // ── Password ──
-              Text('Password', style: BrandyTypography.titleSmall),
+              Text('Password', style: OddCreatorTypography.titleSmall),
               const SizedBox(height: 8),
               TextField(
                 controller: _passwordController,
                 obscureText: _obscurePassword,
-                style: BrandyTypography.bodyLarge,
+                style: OddCreatorTypography.bodyLarge,
                 decoration: InputDecoration(
                   hintText: '••••••••',
-                  prefixIcon: const Icon(Icons.lock_outline, color: BrandyColors.textMuted),
+                  prefixIcon: const Icon(Icons.lock_outline, color: OddCreatorColors.textMuted),
                   suffixIcon: IconButton(
                     icon: Icon(
                       _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                      color: BrandyColors.textMuted,
+                      color: OddCreatorColors.textMuted,
                     ),
                     onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                   ),
@@ -109,16 +122,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
-                    color: BrandyColors.error.withOpacity(0.1),
+                    color: OddCreatorColors.error.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: BrandyColors.error.withOpacity(0.3)),
+                    border: Border.all(color: OddCreatorColors.error.withOpacity(0.3)),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.error_outline, color: BrandyColors.error, size: 18),
+                      const Icon(Icons.error_outline, color: OddCreatorColors.error, size: 18),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text(authState.error!, style: BrandyTypography.bodySmall.copyWith(color: BrandyColors.error)),
+                        child: Text(authState.error!, style: OddCreatorTypography.bodySmall.copyWith(color: OddCreatorColors.error)),
                       ),
                     ],
                   ),
@@ -143,13 +156,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   onPressed: () => context.pop(),
                   child: RichText(
                     text: TextSpan(
-                      style: BrandyTypography.bodyMedium,
+                      style: OddCreatorTypography.bodyMedium,
                       children: [
                         const TextSpan(text: 'Already have an account? '),
                         TextSpan(
                           text: 'Sign In',
-                          style: BrandyTypography.bodyMedium.copyWith(
-                            color: BrandyColors.mintGreenDark,
+                          style: OddCreatorTypography.bodyMedium.copyWith(
+                            color: OddCreatorColors.mintGreenDark,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

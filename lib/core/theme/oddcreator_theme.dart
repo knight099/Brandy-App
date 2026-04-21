@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// ─────────────────────────────────────────────────────────────
-/// Brandy Design System
+/// OddCreator Design System
 ///
 /// Palette: Cream / Off-White backgrounds, Deep Gray nav,
 ///          Muted Brown/Tan accents, Mint Green active states.
@@ -10,8 +10,8 @@ import 'package:flutter/material.dart';
 ///             Modern sans body (Inter).
 /// ─────────────────────────────────────────────────────────────
 
-class BrandyColors {
-  BrandyColors._();
+class OddCreatorColors {
+  OddCreatorColors._();
 
   // ── Backgrounds ──
   static const Color cream          = Color(0xFFFAF7F2);
@@ -46,8 +46,8 @@ class BrandyColors {
   static const Color chartFill      = Color(0x336BBF8A);
 }
 
-class BrandyTypography {
-  BrandyTypography._();
+class OddCreatorTypography {
+  OddCreatorTypography._();
 
   // Rounded Serif — Display / AppBar headers
   static const String displayFamily = 'Playfair Display';
@@ -60,7 +60,7 @@ class BrandyTypography {
     fontFamily: displayFamily,
     fontSize: 28,
     fontWeight: FontWeight.w700,
-    color: BrandyColors.textPrimary,
+    color: OddCreatorColors.textPrimary,
     letterSpacing: -0.5,
   );
 
@@ -68,14 +68,14 @@ class BrandyTypography {
     fontFamily: displayFamily,
     fontSize: 22,
     fontWeight: FontWeight.w600,
-    color: BrandyColors.textPrimary,
+    color: OddCreatorColors.textPrimary,
   );
 
   static TextStyle titleLarge = const TextStyle(
     fontFamily: titleFamily,
     fontSize: 18,
     fontWeight: FontWeight.w700,
-    color: BrandyColors.textPrimary,
+    color: OddCreatorColors.textPrimary,
     letterSpacing: -0.2,
   );
 
@@ -83,21 +83,21 @@ class BrandyTypography {
     fontFamily: titleFamily,
     fontSize: 16,
     fontWeight: FontWeight.w600,
-    color: BrandyColors.textPrimary,
+    color: OddCreatorColors.textPrimary,
   );
 
   static TextStyle titleSmall = const TextStyle(
     fontFamily: titleFamily,
     fontSize: 14,
     fontWeight: FontWeight.w600,
-    color: BrandyColors.textSecondary,
+    color: OddCreatorColors.textSecondary,
   );
 
   static TextStyle bodyLarge = const TextStyle(
     fontFamily: bodyFamily,
     fontSize: 16,
     fontWeight: FontWeight.w400,
-    color: BrandyColors.textPrimary,
+    color: OddCreatorColors.textPrimary,
     height: 1.5,
   );
 
@@ -105,7 +105,7 @@ class BrandyTypography {
     fontFamily: bodyFamily,
     fontSize: 14,
     fontWeight: FontWeight.w400,
-    color: BrandyColors.textSecondary,
+    color: OddCreatorColors.textSecondary,
     height: 1.5,
   );
 
@@ -113,7 +113,7 @@ class BrandyTypography {
     fontFamily: bodyFamily,
     fontSize: 12,
     fontWeight: FontWeight.w400,
-    color: BrandyColors.textMuted,
+    color: OddCreatorColors.textMuted,
   );
 
   static TextStyle buttonText = const TextStyle(
@@ -127,137 +127,137 @@ class BrandyTypography {
     fontFamily: titleFamily,
     fontSize: 28,
     fontWeight: FontWeight.w800,
-    color: BrandyColors.textPrimary,
+    color: OddCreatorColors.textPrimary,
   );
 }
 
-class BrandyTheme {
-  BrandyTheme._();
+class OddCreatorTheme {
+  OddCreatorTheme._();
 
   static ThemeData get light {
     return ThemeData(
       useMaterial3: true,
-      scaffoldBackgroundColor: BrandyColors.cream,
-      fontFamily: BrandyTypography.bodyFamily,
+      scaffoldBackgroundColor: OddCreatorColors.cream,
+      fontFamily: OddCreatorTypography.bodyFamily,
 
       colorScheme: const ColorScheme.light(
-        primary: BrandyColors.mintGreenDark,
+        primary: OddCreatorColors.mintGreenDark,
         onPrimary: Colors.white,
-        secondary: BrandyColors.brownTan,
+        secondary: OddCreatorColors.brownTan,
         onSecondary: Colors.white,
-        surface: BrandyColors.cardBackground,
-        onSurface: BrandyColors.textPrimary,
-        error: BrandyColors.error,
+        surface: OddCreatorColors.cardBackground,
+        onSurface: OddCreatorColors.textPrimary,
+        error: OddCreatorColors.error,
         onError: Colors.white,
       ),
 
       appBarTheme: AppBarTheme(
-        backgroundColor: BrandyColors.cream,
-        foregroundColor: BrandyColors.textPrimary,
+        backgroundColor: OddCreatorColors.cream,
+        foregroundColor: OddCreatorColors.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: BrandyTypography.displayMedium,
-        iconTheme: const IconThemeData(color: BrandyColors.textSecondary),
+        titleTextStyle: OddCreatorTypography.displayMedium,
+        iconTheme: const IconThemeData(color: OddCreatorColors.textSecondary),
       ),
 
       cardTheme: CardThemeData(
-        color: BrandyColors.cardBackground,
+        color: OddCreatorColors.cardBackground,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: BrandyColors.cardBorder, width: 1),
+          side: const BorderSide(color: OddCreatorColors.cardBorder, width: 1),
         ),
         margin: EdgeInsets.zero,
       ),
 
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: BrandyColors.offWhite,
-        hintStyle: BrandyTypography.bodyMedium.copyWith(color: BrandyColors.textMuted),
-        labelStyle: BrandyTypography.bodyMedium,
+        fillColor: OddCreatorColors.offWhite,
+        hintStyle: OddCreatorTypography.bodyMedium.copyWith(color: OddCreatorColors.textMuted),
+        labelStyle: OddCreatorTypography.bodyMedium,
         contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: BrandyColors.cardBorder),
+          borderSide: const BorderSide(color: OddCreatorColors.cardBorder),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: BrandyColors.cardBorder),
+          borderSide: const BorderSide(color: OddCreatorColors.cardBorder),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: BrandyColors.mintGreenDark, width: 2),
+          borderSide: const BorderSide(color: OddCreatorColors.mintGreenDark, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: BrandyColors.error),
+          borderSide: const BorderSide(color: OddCreatorColors.error),
         ),
       ),
 
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: BrandyColors.navBar,
+          backgroundColor: OddCreatorColors.navBar,
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 18),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          textStyle: BrandyTypography.buttonText,
+          textStyle: OddCreatorTypography.buttonText,
           elevation: 0,
         ),
       ),
 
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: BrandyColors.textPrimary,
+          foregroundColor: OddCreatorColors.textPrimary,
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 18),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          side: const BorderSide(color: BrandyColors.cardBorder),
-          textStyle: BrandyTypography.buttonText,
+          side: const BorderSide(color: OddCreatorColors.cardBorder),
+          textStyle: OddCreatorTypography.buttonText,
         ),
       ),
 
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: BrandyColors.mintGreenDark,
-          textStyle: BrandyTypography.buttonText,
+          foregroundColor: OddCreatorColors.mintGreenDark,
+          textStyle: OddCreatorTypography.buttonText,
         ),
       ),
 
       dividerTheme: const DividerThemeData(
-        color: BrandyColors.divider,
+        color: OddCreatorColors.divider,
         thickness: 1,
         space: 1,
       ),
 
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: BrandyColors.navBar,
-        contentTextStyle: BrandyTypography.bodyMedium.copyWith(color: Colors.white),
+        backgroundColor: OddCreatorColors.navBar,
+        contentTextStyle: OddCreatorTypography.bodyMedium.copyWith(color: Colors.white),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         behavior: SnackBarBehavior.floating,
       ),
 
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: BrandyColors.navBar,
-        selectedItemColor: BrandyColors.mintGreen,
-        unselectedItemColor: BrandyColors.navInactive,
+        backgroundColor: OddCreatorColors.navBar,
+        selectedItemColor: OddCreatorColors.mintGreen,
+        unselectedItemColor: OddCreatorColors.navInactive,
         type: BottomNavigationBarType.fixed,
         elevation: 0,
         showUnselectedLabels: true,
       ),
 
       progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: BrandyColors.mintGreenDark,
-        linearTrackColor: BrandyColors.offWhite,
+        color: OddCreatorColors.mintGreenDark,
+        linearTrackColor: OddCreatorColors.offWhite,
       ),
 
       dropdownMenuTheme: DropdownMenuThemeData(
-        textStyle: BrandyTypography.bodyMedium,
+        textStyle: OddCreatorTypography.bodyMedium,
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: BrandyColors.offWhite,
+          fillColor: OddCreatorColors.offWhite,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: BrandyColors.cardBorder),
+            borderSide: const BorderSide(color: OddCreatorColors.cardBorder),
           ),
         ),
       ),

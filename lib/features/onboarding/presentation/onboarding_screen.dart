@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/theme/brandy_theme.dart';
+import '../../../core/theme/oddcreator_theme.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -17,8 +17,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _OnboardingPage(
       icon: Icons.auto_awesome_rounded,
       title: 'AI-Powered\nBrand Intelligence',
-      subtitle: 'BrandPulse analyzes your content across Instagram and YouTube to reveal what makes your brand unique.',
-      accent: BrandyColors.mintGreenDark,
+      subtitle: 'OddCreator analyzes your content across Instagram and YouTube to reveal what makes your brand unique.',
+      accent: OddCreatorColors.mintGreenDark,
     ),
     _OnboardingPage(
       icon: Icons.insights_rounded,
@@ -49,8 +49,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   onPressed: () => context.go('/login'),
                   child: Text(
                     'Skip',
-                    style: BrandyTypography.bodyMedium.copyWith(
-                      color: BrandyColors.textMuted,
+                    style: OddCreatorTypography.bodyMedium.copyWith(
+                      color: OddCreatorColors.textMuted,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -82,7 +82,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         width: _currentPage == i ? 28 : 8,
                         height: 8,
                         decoration: BoxDecoration(
-                          color: _currentPage == i ? BrandyColors.mintGreenDark : BrandyColors.cardBorder,
+                          color: _currentPage == i ? OddCreatorColors.mintGreenDark : OddCreatorColors.cardBorder,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       );
@@ -151,13 +151,13 @@ class _OnboardingPage extends StatelessWidget {
           const SizedBox(height: 48),
           Text(
             title,
-            style: BrandyTypography.displayLarge.copyWith(fontSize: 32, height: 1.2),
+            style: OddCreatorTypography.displayLarge.copyWith(fontSize: 32, height: 1.2),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 20),
           Text(
             subtitle,
-            style: BrandyTypography.bodyLarge.copyWith(color: BrandyColors.textSecondary, height: 1.6),
+            style: OddCreatorTypography.bodyLarge.copyWith(color: OddCreatorColors.textSecondary, height: 1.6),
             textAlign: TextAlign.center,
           ),
         ],
